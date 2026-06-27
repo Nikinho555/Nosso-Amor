@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surpresa ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+#titulosBarra{
+  padding:100px;
+}
+
+#barra{
+  background:white;
+  height:10px;
+  width:0;
+  margin:auto;
+}
+
+#tela2,#tela3,#tela4,#tela5,#final{
+  display:none;
+  padding:60px;
+}
+
+img{
+  border-radius:10px;
+}
+
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:22px;
+  animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+}
+
+#carta{
+  max-width:700px;
+  margin:auto;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<div id="titulosBarra">
+<h1>Inicializando Sistema...</h1>
+<h2 id="barra"></h2>
+</div>
+
+<!-- TELA 2 -->
+<div id="tela2">
+<h1 id="texto"></h1>
+</div>
+
+<!-- TELA 3 -->
+<div id="tela3"></div>
+
+<!-- TELA 4 -->
+<div id="tela4">
+<img id="foto" width="250">
+</div>
+
+<!-- TELA 5 -->
+<div id="tela5"></div>
+
+<!-- FINAL -->
+<div id="final">
+<div id="carta"></div>
+</div>
+
+<!-- 🎵 MÚSICA -->
+<audio id="musica" src="os-anjos-cantam.mp3" autoplay loop></audio>
+
+<script>
+
+/* BARRA */
+let barra=document.getElementById("barra");
+let largura=0;
+
+let load=setInterval(()=>{
+largura+=2;
+barra.style.width=largura+"px";
+
+if(largura>=190){
+clearInterval(load);
+segundaTela();
+}
+},30);
+
+/* TEXTO PONTOS */
+let texto=document.getElementById("texto");
+let pontos="";
+
+setInterval(()=>{
+if(pontos.length<3){
+pontos+=".";
+}else{
+pontos="";
+}
+
+texto.innerHTML="Procurando a pessoa mais incrível do planeta"+pontos;
+
+},500);
+
+/* TELA 2 */
+function segundaTela(){
+document.getElementById("titulosBarra").style.display="none";
+document.getElementById("tela2").style.display="block";
+
+setTimeout(terceiraTela,4000);
+}
+
+/* TELA 3 */
+function terceiraTela(){
+
+document.getElementById("tela2").style.display="none";
+document.getElementById("tela3").style.display="block";
+
+let t=document.getElementById("tela3");
+
+setTimeout(()=>t.innerHTML+="<h3>✔ Conectando...</h3>",1000);
+setTimeout(()=>t.innerHTML+="<h3>✔ Carregando banco de dados...</h3>",2500);
+setTimeout(()=>t.innerHTML+="<h3>✔ Analisando bilhões de pessoas...</h3>",4000);
+setTimeout(()=>t.innerHTML+="<h3>✔ Pessoa encontrada!</h3>",5500);
+
+setTimeout(quartaTela,7000);
+}
+
+/* TELA 4 */
+function quartaTela(){
+
+document.getElementById("tela3").style.display="none";
+document.getElementById("tela4").style.display="block";
+
+document.getElementById("foto").src="WhatsApp Image 2026-06-27 at 17.07.24.jpeg";
+
+setTimeout(quintaTela,3000);
+}
+
+/* TELA 5 */
+function quintaTela(){
+
+document.getElementById("tela4").style.display="none";
+document.getElementById("tela5").style.display="block";
+
+let partes = [
+"Eu não sei em que momento isso aconteceu...",
+"mas de algum jeito, meu coração te reconheceu.",
+"Não como acaso… mas como destino.",
+"Entre bilhões de pessoas, era você.",
+"Como se alguém lá em cima tivesse cuidado de tudo isso.",
+"Alinhando caminhos, encurtando distâncias...",
+"e apagando todos os desencontros.",
+"Talvez os anjos realmente cantem quando duas almas se encontram.",
+"Perto de você tudo fica leve.",
+"o mundo fica mais calmo…",
+"e até o silêncio vira abraço.",
+"Você virou o meu lugar de paz. ❤️"
+];
+
+let i = 0;
+let el = document.getElementById("tela5");
+
+function mostrar(){
+
+if(i < partes.length){
+el.innerHTML += "<h3>" + partes[i] + "</h3>";
+i++;
+setTimeout(mostrar, 2500);
+}else{
+finalTela();
+}
+
+}
+
+mostrar();
+}
+
+/* FINAL */
+function finalTela(){
+
+document.getElementById("tela5").style.display="none";
+document.getElementById("final").style.display="block";
+
+/* texto carta */
+let textoFinal="Mesmo analisando bilhões de pessoas... o sistema sempre escolhe você ❤️";
+
+let el=document.getElementById("carta");
+let i=0;
+
+function escrever(){
+
+if(i<textoFinal.length){
+el.innerHTML+=textoFinal.charAt(i);
+i++;
+setTimeout(escrever,40);
+}else{
+efeitos();
+}
+
+}
+
+escrever();
+}
+
+/* EFEITOS FINAIS */
+function efeitos(){
+
+let audio=document.getElementById("musica");
+
+/* 🔥 garante início do áudio */
+document.body.addEventListener("click",()=>{
+audio.play();
+},{once:true});
+
+/* tenta tocar direto também */
+
+
+/* ❤️ corações */
+let efeito=setInterval(()=>{
+
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*window.innerWidth+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),4000);
+
+},200);
+
+setTimeout(()=>clearInterval(efeito),20000);
+
+}
+
+</script>
+
+</body>
+</html>
