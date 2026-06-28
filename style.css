@@ -1,0 +1,64 @@
+
+body{
+  margin:0;
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+#titulosBarra{
+  padding:100px;
+}
+
+#barra{
+  background:white;
+  height:10px;
+  width:0;
+  margin:10em auto;
+}
+
+#tela2,#tela3,#tela4,#tela5,#final{
+  display:none;
+  padding:60px;
+}
+
+img{
+  border-radius:10px;
+}
+
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:22px;
+  animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+}
+
+#carta{
+  max-width:700px;
+  margin:auto;
+  font-size:20px;
+}
+
+#inicio{
+  margin: 10em auto;
+}
+
+#inicio > button{
+  font-size: 35px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+#inicio > button:hover{
+  background-color: red;
+  cursor: pointer;
+}
